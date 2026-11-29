@@ -8,7 +8,7 @@ Traduções disponíveis: https://hugopsousa-dev.github.io/
 
 | Etapa | O que faz | Estado |
 |---|---|---|
-| 1 | Mostra o catálogo, detecta os jogos instalados (USB ou memória interna), confere os arquivos originais por SHA-256 e indica se a tradução já está no SD. **Somente leitura.** | **validada no console (29/11/2026)** |
+| 1 | Mostra o catálogo, detecta os jogos instalados (USB ou memória interna), confere os arquivos originais por SHA-256 e indica se a tradução já está no SD. Avisa quando o jogo não está no pendrive conectado. **Somente leitura.** | **validada no console (29/11/2026)** |
 | 2 | Gera a tradução no próprio console (deltas BPS, montagem do archive, conferência por SHA-256). | planejada |
 | 3 | Instala no SD em pedaços conferidos, retomando se for interrompida. Troca do executável sempre com confirmação. | planejada |
 | 4 | Baixa catálogo e atualizações pela internet, direto no console. | planejada |

@@ -24,7 +24,7 @@
 #include "catalogo.h"
 #include "sha256.h"
 
-#define VERSAO "0.1.0"
+#define VERSAO "0.1.1"
 
 // ---------------------------------------------------------------- tela
 static void *bufTv = nullptr, *bufDrc = nullptr;
@@ -229,13 +229,20 @@ static void desenhar(int sel) {
         const Estado &e = estados[i];
         const char *onde = e.local == USB ? "USB" : e.local == MLC ? "interna" : "nao instalado";
         telaLinha(l++, "%s %s (%s)", i == sel ? ">" : " ", CATALOGO[i].nome, CATALOGO[i].regiao);
-        telaLinha(l++, "     Jogo: %-13s Update: %-3s Traducao no SD: %s", onde,
+        telaLinha(l++, "     Jogo: %-13s Atualizacao do jogo: %-3s Traducao no SD: %s", onde,
                   e.temUpdate ? "sim" : "nao", e.modNoSd ? "SIM" : "nao");
     }
     l++;
     const Estado &e = estados[sel];
     for (int k = 0; k < 4; k++)
         if (!e.resultado[k].empty()) telaLinha(l++, "  %s", e.resultado[k].c_str());
+    bool faltaJogo = false;
+    for (int i = 0; i < NUM_JOGOS; i++)
+        if (estados[i].local == NAO_INSTALADO) faltaJogo = true;
+    if (faltaJogo) {
+        telaLinha(14, "Jogo nao instalado? Ele precisa estar no pendrive/HD conectado.");
+        telaLinha(15, "Desligue o console, conecte o pendrive do jogo e abra o app de novo.");
+    }
     telaLinha(16, "Cima/Baixo escolher  A conferir rapido  X conferir completo");
     telaLinha(17, "Y atualizar  HOME sair");
     telaMostrar();
